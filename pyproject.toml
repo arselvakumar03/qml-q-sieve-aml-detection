@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "q-sieve-aml"
+version = "0.1.0"
+description = "Hybrid graph sieve and projected quantum kernel for illicit-payment detection"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "PyYAML>=6.0",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+quantum = ["qiskit>=1.2"]
+qbraid = ["qbraid>=0.11.0"]
+lightgbm = ["lightgbm>=4.5"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+

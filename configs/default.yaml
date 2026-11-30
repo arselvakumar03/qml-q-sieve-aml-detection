@@ -1,0 +1,47 @@
+data:
+  csv_path: LI-Small_Trans.csv
+  max_rows: 1000000
+
+split:
+  train: 0.60
+  val_a: 0.10
+  val_b: 0.10
+  test: 0.20
+
+features:
+  windows:
+    - 1h
+    - 24h
+    - 7d
+  max_local_degree: 256
+  max_bfs_visits: 2048
+
+sieve:
+  minimum_recall: 0.95
+  random_state: 42
+
+ood:
+  quantile: 0.99
+
+quantum:
+  qubits: 12
+  layers: 2
+  alpha: 1.0
+  angle_quantization_bins: 4096
+  max_boundary_samples: 128
+  shots:
+    development: 512
+    final_simulator: 4096
+  qbraid_batch_size: 20
+
+kernel:
+  gamma_multipliers: [0.1, 0.25, 0.5, 1.0, 2.0, 5.0]
+  c_values: [0.1, 1.0, 10.0]
+  exact_kernel_max_samples: 10000
+
+nnpu:
+  hidden_positive_rates: [0.2, 0.5, 0.8]
+  epochs: 300
+  learning_rate: 0.03
+  l2: 0.001
+
